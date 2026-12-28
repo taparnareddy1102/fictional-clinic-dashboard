@@ -1,0 +1,4 @@
+Department,Scheduled_Visits,Attended_Visits,NoShow_Visits,Valid_Waits_n,Avg_Attended_Wait_Minutes,Share_of_Scheduled_Pct
+General,3,2,1,2,27.5,50.0
+Cardiology,2,1,1,1,45.0,33.3
+Pediatrics,1,1,0,1,10.0,16.7

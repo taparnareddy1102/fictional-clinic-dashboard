@@ -1,0 +1,37 @@
+========================================================================
+A. REAL supplied dataset (appointments.csv) — independently expected values
+========================================================================
+PASS  Record count imported = 6  —  len=6
+PASS  Total Scheduled Visits = 6  —  6
+PASS  Attended Visits = 4  —  4
+PASS  No-show Visits = 2  —  2
+PASS  Average Attended Waiting Minutes = 27.5  —  27.5
+PASS  Valid waits n = 4 and sum = 110  —  n=4, sum=110.0
+PASS  Department counts General/Cardiology/Pediatrics = 3/2/1  —  {'General': 3, 'Cardiology': 2, 'Pediatrics': 1}
+PASS  Department sum reconciles to Total Scheduled (6)  —  sum=6
+PASS  All 4 attended waits match (E-D)*1440 recomputation  —  ['Match', 'Match', 'Match', 'Both blank (no-show)', 'Match', 'Both blank (no-show)']
+PASS  No-show rows have blank waits and are excluded
+
+========================================================================
+B. ORDINARY dummy-data case (never enters the dashboard dataset)
+========================================================================
+PASS  Dummy ordinary: total scheduled = 4  —  {'Total_Scheduled_Visits': 4, 'Attended_Visits': 3, 'NoShow_Visits': 1, 'NoShow_Rate_Pct': 25.0, 'Valid_Attended_Waits_n': 3, 'Sum_Valid_Waits_Minutes': 90.0, 'Average_Attended_Waiting_Minutes': 30.0, 'Excluded_From_Average_n': 1}
+PASS  Dummy ordinary: average attended wait = 30.0 ((10+20+60)/3)  —  30.0
+PASS  Dummy ordinary: department sum reconciles (2+2=4)  —  [{'Department': 'Cardiology', 'Scheduled_Visits': 2, 'Attended_Visits': 1, 'NoShow_Visits': 1, 'Valid_Waits_n': 1, 'Avg_Attended_Wait_Minutes': 60.0, 'Share_of_Scheduled_Pct': 50.0}, {'Department': 'General', 'Scheduled_Visits': 2, 'Attended_Visits': 2, 'NoShow_Visits': 0, 'Valid_Waits_n': 2, 'Avg_Attended_Wait_Minutes': 15.0, 'Share_of_Scheduled_Pct': 50.0}]
+
+========================================================================
+C. BOUNDARY / FAILURE dummy-data cases
+========================================================================
+PASS  Boundary: zero valid waits -> average is None (display '—'), no divide-by-zero  —  {'Total_Scheduled_Visits': 2, 'Attended_Visits': 1, 'NoShow_Visits': 1, 'NoShow_Rate_Pct': 50.0, 'Valid_Attended_Waits_n': 0, 'Sum_Valid_Waits_Minutes': 0.0, 'Average_Attended_Waiting_Minutes': None, 'Excluded_From_Average_n': 2}
+PASS  Boundary: average_attended_wait(empty frame) is None
+PASS  Boundary: negative wait (-5) excluded, zero kept -> average = 15.0 ((0+30)/2)  —  {'Total_Scheduled_Visits': 3, 'Attended_Visits': 3, 'NoShow_Visits': 0, 'NoShow_Rate_Pct': 0.0, 'Valid_Attended_Waits_n': 2, 'Sum_Valid_Waits_Minutes': 30.0, 'Average_Attended_Waiting_Minutes': 15.0, 'Excluded_From_Average_n': 1}
+PASS  Failure-mode: no-show carrying a wait (99) is still excluded -> average = 20.0  —  {'Total_Scheduled_Visits': 2, 'Attended_Visits': 1, 'NoShow_Visits': 1, 'NoShow_Rate_Pct': 50.0, 'Valid_Attended_Waits_n': 1, 'Sum_Valid_Waits_Minutes': 20.0, 'Average_Attended_Waiting_Minutes': 20.0, 'Excluded_From_Average_n': 1}
+PASS  Recompute: 09:00->09:25 = 25.0
+PASS  Recompute: blank arrival -> None (no-show safe)
+PASS  Recompute: invalid time '9am' -> None
+PASS  Recompute: consultation before arrival is detectably negative (-30)
+PASS  Boundary: empty input -> total 0, average None, no crash  —  {'Total_Scheduled_Visits': 0, 'Attended_Visits': 0, 'NoShow_Visits': 0, 'NoShow_Rate_Pct': None, 'Valid_Attended_Waits_n': 0, 'Sum_Valid_Waits_Minutes': 0.0, 'Average_Attended_Waiting_Minutes': None, 'Excluded_From_Average_n': 0}
+
+========================================================================
+RESULT: 22/22 tests passed
+ALL TESTS PASSED

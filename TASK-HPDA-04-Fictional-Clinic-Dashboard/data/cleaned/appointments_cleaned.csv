@@ -1,0 +1,7 @@
+VisitID,AppointmentDate,Department,ArrivalTime,ConsultationTime,Attendance,WaitMinutes,WaitMinutes_numeric,WaitMinutes_Recomputed,WaitMinutes_Check,Included_in_Average,Wait_Valid_Flag
+V01,2026-01-05,General,09:00,09:25,Attended,25,25.0,25.0,Match,Yes,Valid attended wait
+V02,2026-01-05,Cardiology,10:00,10:45,Attended,45,45.0,45.0,Match,Yes,Valid attended wait
+V03,2026-01-05,Pediatrics,11:00,11:10,Attended,10,10.0,10.0,Match,Yes,Valid attended wait
+V04,2026-01-05,Cardiology,,,No-show,,,,Both blank (no-show),No,Excluded from average
+V05,2026-01-05,General,09:30,10:00,Attended,30,30.0,30.0,Match,Yes,Valid attended wait
+V06,2026-01-05,General,,,No-show,,,,Both blank (no-show),No,Excluded from average
